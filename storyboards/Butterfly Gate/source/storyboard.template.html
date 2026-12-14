@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tia and the Butterfly Gate • A visual storyboard</title>
+<style>
+:root{--paper:#faf5e8;--ink:#173d46;--body:#324e50;--gold:#b16a34;--hair:#d6c6aa;--emerald:#16585a;--font:"Trebuchet MS","Segoe UI",sans-serif;--book:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);font-family:var(--font);background:var(--paper)}
+body{background:radial-gradient(ellipse at 10% 0,#f3e4c680,transparent 40%),radial-gradient(ellipse at 100% 95%,#d6e9db69,transparent 42%),var(--paper)}
+button{color:inherit;font:inherit;border:0;padding:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #be6735;outline-offset:4px}
+button:disabled{cursor:default;opacity:.35}
+[hidden]{display:none!important}
+.site{max-width:1620px;margin:0 auto;padding:0 clamp(18px,3.6vw,64px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:76px;border-bottom:1px solid var(--hair);gap:18px}
+.wordmark,.eyebrow,.chapter,.micro{font:700 12px var(--font);text-transform:uppercase;letter-spacing:2.2px}
+.wordmark{display:flex;gap:10px;align-items:center;color:#26585b;letter-spacing:2.7px}
+.wordmark svg{height:36px;width:36px;color:#926039}
+.navgroup,.navigation,.tools,.actions,.bookhead{display:flex;align-items:center;gap:14px}
+.smallBtn,.launch,.arrow,.choice,.hintBtn,.proceed,.back,.footBtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;font-size:15px;font-weight:bold}
+.smallBtn,.back,.footBtn{padding:0 14px;border:1px solid #bfd0c2;background:#fffbf1}
+.launch,.proceed{background:#165758;color:#fffaf0;padding:11px 20px}
+.launch:hover,.proceed:hover{background:#113f47}
+.smallBtn:hover,.choice:hover,.arrow:not(:disabled):hover,.back:hover,.footBtn:hover{background:#f4e8c9;border-color:#a56f40}
+i{font-style:normal}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,2.15vw,36px);row-gap:clamp(22px,2.4vw,38px);padding:30px 0 36px}
+.titleBlock{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.titleBlock h1{font-family:var(--book);font-size:clamp(33px,3.82vw,64px);line-height:1.035;letter-spacing:-.045em;margin:12px 0 13px;font-weight:normal}
+.titleBlock h1 em{font-weight:400;color:#236963}
+.titleBlock .eyebrow{color:#93582c;font-size:clamp(10px,.8vw,13px);letter-spacing:.22em}
+.emblem{width:44%;max-width:202px;margin-bottom:14px;overflow:visible}
+.rule{display:flex;align-items:center;gap:9px;color:var(--gold);font:normal 18px var(--book)}
+.rule:before,.rule:after{content:"";background:#c6aa7b;width:48px;height:1px;display:block}
+.strap{margin:11px auto 0;font:italic clamp(15px,1.28vw,21px)/1.38 var(--book);color:#4a5d58;max-width:24em}
+.frame{text-align:left;display:flex;flex-direction:column;align-self:stretch;width:100%;border-radius:9px;justify-content:flex-start}
+.picture{display:block;position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border-radius:12px;background:#1a414d;box-shadow:0 3px 7px #402d221a}
+.picture img,.hero{width:100%;height:auto;display:block;aspect-ratio:5/3}
+.picture img{transition:transform .35s}
+.frame:hover .picture img{transform:scale(1.025)}
+.caption{display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:start;padding:14px 0 0}
+.num{height:34px;width:34px;border:1.5px solid #be9c69;border-radius:50%;display:flex;justify-content:center;align-items:center;font:normal 17px Georgia;color:#895429;background:#fdf8e9;letter-spacing:-.045em}
+.shotTitle{display:block;font:bold clamp(18px,1.51vw,25px)/1.22 var(--book);color:#163f45;letter-spacing:-.024em}
+.summ{display:block;color:var(--body);font-size:clamp(15px,1.12vw,18px);line-height:1.43;margin-top:6px}
+.footer{text-align:center;padding:18px 0 28px;border-top:1px solid var(--hair);font-size:15px;color:#47625c}
+#detail{padding:23px 0 36px;max-width:1550px;margin:0 auto}
+.navigator{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px}
+.navigation{gap:12px}
+.arrow{border:1px solid #c8bc9f;background:#fffdf6;min-width:44px;color:#275053}
+.position{font-size:15px;font-weight:bold;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(350px,1fr);align-items:start;gap:clamp(24px,3vw,48px)}
+.scene-left{min-width:0}
+.hero{border-radius:15px;box-shadow:0 5px 18px #35271f1c;background:#143e4e}
+.storyline{font:normal clamp(19px,1.6vw,26px)/1.54 var(--book);color:#233e45;margin:20px 2px 0}
+.scene-right{padding:4px 0}
+.scene-right h2{font:normal clamp(31px,3.08vw,53px)/1.09 var(--book);letter-spacing:-.04em;margin:10px 0 19px}
+.chapter{color:#915629;font-size:12px}
+.question{font:bold clamp(18px,1.37vw,24px)/1.42 var(--font);margin:0 0 18px;color:#25474d}
+.answers{display:flex;flex-direction:column;gap:11px}
+.choice{border:1.5px solid #bac8b8;padding:13px 16px;justify-content:flex-start;background:#fffcf2;font-size:clamp(16px,1.21vw,20px);line-height:1.35;font-weight:normal;gap:14px;border-radius:12px;min-height:64px}
+.letter{flex:0 0 32px;width:32px;height:32px;display:inline-grid;place-items:center;background:#dfece0;border-radius:50%;font:bold 17px Georgia;color:#215355}
+.hintBtn{margin-top:10px;color:#804720;text-decoration:underline;text-underline-offset:4px}
+.feedback,.hint,.solved{padding:15px 18px 17px;line-height:1.5;font-size:17px;margin:12px 0 0;background:#f6e7c7;border-left:3px solid #c28244;border-radius:0 11px 11px 0}
+.feedback p,.solved p{margin:4px 0 16px}
+.feedback.win,.solved{background:#e1eee1;border-color:#438072}
+.feedback strong,.solved strong{font:700 21px Georgia;display:block;margin-bottom:5px}
+.tools{flex-wrap:wrap;gap:10px}
+#notes{border:1px solid #c3ae85;border-radius:17px;background:#fffaf0;color:var(--ink);padding:26px;max-width:min(500px,90vw);max-height:82vh;box-shadow:0 12px 45px #0a23383b}
+#notes::backdrop{background:#0b273998;backdrop-filter:blur(3px)}
+.bookhead{justify-content:space-between}
+.bookhead h2{margin:0;font:normal 30px Georgia}
+#clues p{font-size:17px;line-height:1.48;padding:14px 0 0;margin:12px 0 0;border-top:1px solid #dcccad}
+#clues b{display:block;font:700 17px Georgia;margin-bottom:5px}
+#strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin-top:28px;padding:19px 3px;border-top:1px solid var(--hair)}
+.thumb{display:block;min-width:0;position:relative}
+.thumb img{display:block;width:100%;border-radius:5px}
+.thumb[aria-current="step"] img{outline:3px solid #bb7330;outline-offset:2px}
+.thumb span{display:block;text-align:center;font-size:13px;margin-top:5px}
+.seal{display:inline-flex;align-items:center;gap:8px;color:#28665b;font-size:15px;margin:16px 0}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.titleBlock h1{font-size:clamp(36px,5.25vw,58px)}.titleBlock .strap{font-size:18px}.shotTitle{font-size:21px}.summ{font-size:16px}.stage{grid-template-columns:1.13fr 1fr}.wordmark{font-size:11px}.storyline{font-size:20px}}
+@media(max-width:800px){.stage{grid-template-columns:1fr;gap:16px}.scene-right h2{margin:6px 0 14px}.storyline{font-size:19px;line-height:1.43;margin-top:14px}.hero{max-height:55vh;object-fit:contain;background:transparent;box-shadow:none}.topbar{min-height:68px}.navigation{gap:6px}.actions{gap:9px}.caption{grid-template-columns:30px 1fr;gap:9px}.num{height:30px;width:30px;font-size:16px}.emblem{margin-bottom:6px}.grid{padding-top:23px}.strap{max-width:17em}.titleBlock h1{font-size:37px}#strip{grid-template-columns:repeat(6,1fr);gap:13px 9px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:24px}.titleBlock{padding:4px 0}.titleBlock h1{font-size:clamp(35px,10vw,49px);margin:8px 0}.titleBlock .strap{font-size:17px;margin-top:7px}.emblem{width:122px}.wordmark{font-size:10px;letter-spacing:1px;gap:7px}.wordmark svg{width:30px}.smallBtn,.back,.launch{font-size:14px;padding:8px 12px}.launch{white-space:nowrap}.launch .icon{display:none}.site{padding:0 16px}.navigator{gap:4px;margin-bottom:13px}.position{font-size:14px}.thumb span{font-size:12px}.footer{font-size:14px}.caption{padding-top:12px}.shotTitle{font-size:22px}#detail{padding-top:12px}.summ{margin-top:4px}.choice{padding:10px;min-height:54px}.hideSmall{display:none}.scene-right{padding-top:0}.actions{gap:6px}.navgroup{gap:7px}.hero{max-height:unset}}
+@media(prefers-reduced-motion:reduce){.picture img{transition:none}.frame:hover .picture img{transform:none}}
+body.poster .topbar,body.poster .footer,body.poster #detail,body.poster .launch{display:none}
+body.poster .site{max-width:none;padding:0 42px}
+body.poster .grid{padding:38px 0 40px;column-gap:28px;row-gap:25px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.poster .titleBlock h1{font-size:53px}
+body.poster .shotTitle{font-size:23px}
+body.poster .summ{font-size:17px;line-height:1.35}
+body.poster .strap{font-size:19px}
+body.poster .titleBlock .eyebrow{font-size:12px}
+@page{size:A3 portrait;margin:10mm}
+@media print{html,body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.topbar,.footer,#detail{display:none!important}.site{padding:0}.grid,.grid[hidden]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm;padding:0}.shotTitle{font-size:12pt}.summ{font-size:10pt}.titleBlock h1{font-size:26pt}.titleBlock .strap{font-size:11pt}.caption{grid-template-columns:26px 1fr;gap:7px;padding-top:9px}.num{font-size:12pt;width:25px;height:25px}.emblem{width:36%}.frame,.titleBlock{break-inside:avoid}.picture{box-shadow:none;border-radius:6px}}
+</style>
+</head>
+<body>
+<div class="site">
+<header class="topbar">
+<div class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m28 27 8 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M19 7A10 10 0 1 0 27 21A10 10 0 0 1 19 7" fill="#bd8b46"/><path d="m23 10 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" fill="currentColor"/></svg><span>Moonstone<span class="hideSmall"> Mysteries</span></span></div>
+<div class="actions"><button id="start" class="launch">Begin the case <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="smallBtn" id="openNotes" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q6 3 2 5v15q5-2 10 0 5-2 10 0V5q-4-2-10 1v14"/></svg>Casebook</button></div>
+</header>
+<main id="board" class="grid" aria-label="Illustrated storyboard">
+<div class="titleBlock">
+<svg class="emblem" viewBox="0 0 240 91" aria-hidden="true">
+<defs><g id="half"><path d="M118 48Q103 11 71 12Q61 32 92 46Q68 53 89 73Q110 73 118 48Z" fill="#2c6e70" stroke="#123f50" stroke-width="2"/><path d="M115 46Q98 23 76 17Q76 38 115 46M115 48Q75 49 92 68Q104 63 115 48" fill="#7bc4b8"/><path d="M114 45 78 21M111 41 88 24M111 51 92 62" fill="none" stroke="#fff3ca" stroke-width="1.4"/><path d="M119 39Q111 17 105 19" fill="none" stroke="#704633" stroke-width="2"/><circle cx="105" cy="19" r="2.5" fill="#b2783a"/><path d="M4 58Q35 69 68 44M17 60Q33 44 48 54M43 58Q62 70 70 59" stroke="#806436" stroke-width="1.7" fill="none"/><path d="M20 59Q4 59 9 47Q20 48 20 59M30 60Q42 62 43 74Q27 71 30 60M32 55Q40 36 52 39Q50 51 32 55M49 55Q50 43 64 39Q61 52 49 55" fill="#6b9065"/><path d="M49 5 52 14 62 17 52 20 49 31 46 20 36 17 46 14Z" fill="#cf9142"/><circle cx="26" cy="36" r="2.3" fill="#bd7836"/></g></defs>
+<use href="#half"/><use href="#half" transform="translate(240 0) scale(-1 1)"/><ellipse cx="120" cy="46" rx="4" ry="18" fill="#784b38"/><circle cx="120" cy="33" r="4.5" fill="#5a4038"/><path d="M120 70 123 77 130 80 123 83 120 91 117 83 110 80 117 77Z" fill="#bd7836"/>
+</svg>
+<div class="eyebrow">Case 01 &nbsp;·&nbsp; Visual storyboard</div>
+<h1>Tia and the<br><em>Butterfly Gate</em></h1>
+<div class="rule" aria-hidden="true">✦</div>
+<p class="strap">A garden gate has vanished.<br>Can you and Tia find it?</p>
+</div>
+</main>
+<div class="footer" id="footer">11 scenes &nbsp; · &nbsp; 8 decisions &nbsp; · &nbsp; Select a picture to explore the scene.</div>
+<main id="detail" hidden>
+<div class="navigator">
+<button class="back" id="back"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Storyboard</button>
+<div class="navigation"><button class="arrow" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span class="position" id="position"></span><button class="arrow" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+<article class="stage"><div class="scene-left"><img class="hero" id="hero" alt=""><p class="storyline" id="passage"></p></div>
+<div class="scene-right"><div class="chapter" id="chapter"></div><h2 id="heading" tabindex="-1"></h2><div id="interaction"></div><div id="response" aria-live="polite"></div></div></article>
+<nav id="strip" aria-label="Go to another scene"></nav>
+</main>
+</div>
+<dialog id="notes" aria-labelledby="noteTitle"><div class="bookhead"><h2 id="noteTitle">Our casebook</h2><button class="smallBtn" id="closeNotes">Close</button></div><div id="clues"></div></dialog>
+<script>
+'use strict';
+const stories=/*STORIES*/[];
+const images=/*ART*/{};
+const $=id=>document.getElementById(id),number=n=>String(n).padStart(2,'0');
+const chapter=['The invitation','Find the way','The guidebook','Investigate','Clue one','Choose a test','Try the test','Clue two','Solve the mystery','Lift the spell','Case closed'];
+let index=0,reading=false,hintLevel=0,purple=false,slow=false,answered=false,returnY=0,focusFrom=null;
+function node(tag,cls,text){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
+}
+function button(cls,text,fn){const b=node('button',cls,text);b.type='button';b.addEventListener('click',fn);return b}
+function imageFor(i,cls=''){const im=node('img',cls);im.src=images[i+1];im.alt=stories[i].alt;im.width=1500;im.height=900;return im}
+stories.forEach((s,i)=>{
+ const b=button('frame','',()=>openScene(i,false,b));b.setAttribute('aria-label','Open scene '+s.id+': '+s.title);
+ const art=node('span','picture');art.append(imageFor(i));const caption=node('span','caption');caption.append(node('span','num',number(s.id)));
+ const words=node('span');words.append(node('span','shotTitle',s.title),node('span','summ',s.caption));caption.append(words);b.append(art,caption);$('board').append(b);
+ const thumb=button('thumb','',()=>show(i));thumb.setAttribute('aria-label','Review scene '+s.id+': '+s.title);const ti=imageFor(i);ti.alt='';ti.removeAttribute('width');ti.removeAttribute('height');thumb.append(ti,node('span','',number(i+1)));$('strip').append(thumb);
+});
+function openScene(i,play,origin){returnY=window.scrollY;focusFrom=origin;reading=play;purple=false;slow=false;show(i)}
+function home(){
+ for(let id of ['board','footer','start'])$(id).hidden=false;
+ for(let id of ['detail','openNotes'])$(id).hidden=true;
+ $('notes').close();if(focusFrom)focusFrom.focus({preventScroll:true});window.scrollTo(0,returnY)
+}
+function show(i){
+ if(i<0||i>=stories.length)return;
+ if(i!==index){purple=false;slow=false}
+ index=i;answered=false;hintLevel=0;
+ for(let id of ['board','footer','start'])$(id).hidden=true;
+ for(let id of ['detail','openNotes'])$(id).hidden=false;
+ for(let id of ['strip','prev','next'])$(id).hidden=reading;
+ const s=stories[i];$('hero').src=images[i+1];$('hero').alt=s.alt;$('passage').textContent=s.passage;$('heading').textContent=s.title;
+ $('chapter').textContent=chapter[i];$('position').textContent='Scene '+(i+1)+' of 11';$('prev').disabled=i===0;$('next').disabled=i===10;
+ Array.from($('strip').children).forEach((b,j)=>{if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ $('response').replaceChildren();renderQuestion();$('heading').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function renderQuestion(){
+ const s=stories[index],panel=$('interaction');panel.replaceChildren();
+ if(s.choices.length){
+  panel.append(node('p','question',s.question));const choices=node('div','answers');
+  s.choices.forEach((a,j)=>{
+   const b=button('choice','',()=>answer(a,j));b.append(node('span','letter','ABC'[j]),node('span','',a.label));choices.append(b);
+  });
+  const tips=button('hintBtn','Tia, a little hint?',()=>{
+   if(hintLevel===2){hintLevel=0;hint.hidden=true;tips.textContent='Tia, a little hint?';return}
+   hint.hidden=false;hint.textContent='Tia: “'+s.hints[hintLevel]+'”';hintLevel++;tips.textContent=hintLevel===1?'Another hint':'Hide hint';hint.scrollIntoView({block:'nearest'});
+  });
+  const hint=node('div','hint');hint.hidden=true;hint.setAttribute('aria-live','polite');panel.append(choices,tips,hint);
+ }else if(index===10){
+  const note=node('div','solved');note.append(node('strong','','You solved it!'),node('p','','The dance repeated, but the wings never appeared in the water. Fern’s lantern was making a magical picture.'));
+  const controls=node('div','tools');controls.append(button('proceed','Read our case notes',notes),button('footBtn','Back to storyboard',home));note.append(controls);panel.append(note);
+ }else{
+  const note=node('p','question',index===0?'What is hiding the entrance to the Moonstone Garden?':'Still water shows real things. Magical illusions have no reflection.');
+  panel.append(note,button('proceed',index===0?'Follow the map →':'Save the rule and continue →',()=>show(index+1)));
+ }
+}
+function answer(a,j){
+ const s=stories[index];answered=a.right;
+ if(index===9){
+  if(j===1)purple=true;if(j===2)slow=true;
+  $('hero').src=images[a.right?13:purple?12:10];$('hero').alt=a.right?'The lantern is dark. A real wooden gate fills the arch.':s.alt.replace('Blue',purple?'Purple':'Blue');
+  if(!a.right)$('passage').textContent=s.passage+(purple?' The wings are purple now.':'')+(slow?' They dance in slow motion.':'');
+ }
+ const response=$('response');response.replaceChildren();$('interaction').replaceChildren();
+ const card=node('div','feedback'+(a.right?' win':''));const next=button('proceed',a.right?(index===9?'Open the gate →':'Continue →'):'Try another idea',()=>{
+  if(a.right)show(index+1);else{
+   response.replaceChildren();hintLevel=0;renderQuestion();
+   const target=$('interaction').querySelector('button');target.focus({preventScroll:true});$('interaction').scrollIntoView({block:'nearest'});
+  }
+ });
+ const label=a.right?({4:'Clue one saved',7:'Clue two saved',8:'Mystery solved!',9:'There’s the gate!'}[index]||'Good thinking!'):'Tia’s field notes';
+ card.append(node('strong','',label),node('p','',a.feedback),next);response.append(card);
+ next.focus({preventScroll:true});if(innerWidth<801)card.scrollIntoView({block:'nearest'});
+}
+function notes(){
+ const cards=[['The mystery','What is hiding the entrance to the Moonstone Garden?']];
+ if(index>=1)cards.push(['Fern’s map','A crescent moon marks the garden entrance.']);
+ if(index>=2)cards.push(['Magic rule','Still water reflects real things. A magical illusion has no reflection.']);
+ if(index>4||(index===4&&answered))cards.push(['Clue 1 · The dance','The same three butterflies rise, circle and dip. Then they repeat the dance.']);
+ if(index>7||(index===7&&answered))cards.push(['Clue 2 · The water','The wooden gate and stone posts have reflections. The butterflies do not.']);
+ if(index>8||(index===8&&answered))cards.push(['Your deduction','A butterfly illusion is hiding a real gate.']);
+ if(index===10)cards.push(['Case closed','The festival lantern was left on. Closing the shutter made the butterflies disappear.']);
+ $('clues').replaceChildren();for(const [heading,body] of cards){const p=node('p');p.append(node('b','',heading),document.createTextNode(body));$('clues').append(p)}
+ $('notes').showModal();
+}
+$('start').onclick=()=>openScene(0,true,$('start'));$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('back').onclick=home;$('openNotes').onclick=notes;$('closeNotes').onclick=()=>$('notes').close();
+document.addEventListener('keydown',event=>{
+ if($('notes').open||$('detail').hidden||event.altKey||event.metaKey||event.ctrlKey)return;
+ if(event.key==='Escape')home();
+ if(!reading&&event.key==='ArrowLeft')show(index-1);
+ if(!reading&&event.key==='ArrowRight')show(index+1);
+});
+if(location.hash==='#poster')document.body.classList.add('poster');
+if(location.hash==='#read')openScene(0,true,$('start'));
+</script>
+</body></html>

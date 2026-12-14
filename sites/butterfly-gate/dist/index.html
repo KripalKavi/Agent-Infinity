@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09273c">
+<title>Tia and the Butterfly Gate · Moonstone Mysteries</title>
+<meta name="description" content="Join Tia the koala on a gentle, illustrated detective adventure in the Moonstone Garden.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23113950'/%3E%3Cpath d='M30 8a24 24 0 1 0 24 32A22 22 0 0 1 30 8' fill='%23ffd47c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 4.8q7 7.2 0 14.4"/></symbol>
+ <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1M5 13l4 1M15 10l4-1m-4 5 4-1"/></symbol>
+ <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="M6 10q0-4 4-4M15.5 15.5l6 6" stroke-width="2.6"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" stroke-width="2.8"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1q1 10 11 11-10 1-11 11Q11 13 1 12 11 11 12 1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><path d="M8 16c0-2-3-3-3-7a7 7 0 1 1 14 0c0 4-3 5-3 7ZM9 19h6m-5 3h4m-2-6v-4L9 9m3 3 3-3"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3q0-2 2-1l15 9q1 1 0 2L7 22q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3.2"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M6.5 10h7M10 6.5v7m5 1.5 6.5 6.5"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8m-17-2v12h5v-7h4v7h5V9"/></symbol>
+ <symbol id="i-gem" viewBox="0 0 24 24"><path d="m2 9 5-6h10l5 6-10 12ZM2 9h20M12 3 8 9l4 12 4-12z"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 2A14 14 0 1 0 30 20 14 14 0 0 1 16 2M23 3q0 6 6 6-6 1-6 7-1-6-7-7 6 0 7-6"/></symbol>
+ </defs>
+</svg>
+<main id="game">
+ <section id="menu" aria-labelledby="title">
+  <div class="cover" aria-hidden="true"><img id="titleImage" src="art/14.webp" alt="" fetchpriority="high"><div class="glints" id="glints"></div></div>
+  <div class="title-content">
+    <div class="brand"><i></i><span>Moonstone Mysteries</span><i></i></div>
+    <h1 id="title" tabindex="-1"><span class="one">Tia <em>and the</em></span><span class="two">Butterfly</span><span class="three"><b class="sprig"></b>Gate<b class="sprig reverse"></b></span></h1>
+    <div class="launch-actions">
+     <button class="gold" id="start"><svg class="icon"><use href="#i-play"/></svg><span>Start mystery</span></button>
+     <button class="subtle" id="how"><svg class="icon"><use href="#i-book"/></svg>How to play</button>
+    </div>
+  </div>
+  <div class="corner"><button id="startMusic" hidden>Tap for music</button><button class="round sound" aria-label="Sound settings" title="Sound settings"><svg class="icon"><use href="#i-volume"/></svg></button></div>
+ </section>
+ <section id="play" hidden aria-label="The Butterfly Gate">
+  <header>
+    <div class="tools"><button id="pause" class="round" aria-label="Pause game" title="Pause"><svg class="icon"><use href="#i-pause"/></svg></button><button class="round sound" aria-label="Sound settings" title="Sound settings"><svg class="icon"><use href="#i-volume"/></svg></button></div>
+    <div class="trail" aria-label="Scene progress"><span id="progress"></span><div id="stones" aria-hidden="true"></div></div>
+    <button class="journal" id="journal"><svg class="icon"><use href="#i-book"/></svg>Casebook<span id="count" hidden></span></button>
+  </header>
+  <div id="playarea">
+   <div class="left">
+    <div id="picture">
+     <img id="illustration" alt="">
+     <div id="magic" aria-hidden="true"></div><div id="targets"></div>
+     <button id="zoom" class="round" title="Look closer" aria-label="Look closer at the picture"><svg class="icon"><use href="#i-zoom"/></svg></button>
+    </div>
+    <div class="story"><h2 id="sceneTitle" tabindex="-1"></h2><p id="passage"></p></div>
+   </div>
+   <section class="paper" aria-label="Your move">
+    <div class="rule"><svg class="icon"><use href="#i-moon"/></svg></div>
+    <div id="choices"></div>
+    <div id="reply" aria-live="polite"></div>
+   </section>
+  </div>
+ </section>
+</main>
+<dialog id="popup" aria-labelledby="dialogTitle"><div id="sheet">
+ <button class="round close" id="closeDialog" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+ <h2 id="dialogTitle"></h2><div id="dialogBody"></div>
+</div></dialog>
+<audio id="score" src="garden.mp3" preload="auto" loop></audio>
+<script src="story.js"></script>
+<script src="audio.js"></script>
+<script src="flight.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

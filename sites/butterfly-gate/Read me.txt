@@ -1,0 +1,35 @@
+TIA AND THE BUTTERFLY GATE
+
+Play the single-file edition in a modern web browser, or serve the dist folder
+as a static website. The game has 12 illustrated scenes and nine decisions.
+There are no timers or lives. The score starts as the menu opens when the
+browser permits autoplay. Otherwise, tap anywhere or select Tap for music.
+
+Use touch or click to select an action. Where three objects are shown on the
+paths, at the lantern discovery, or on its control panel, you can also tap
+the objects. The A/B/C or 1/2/3 keys select answers. Escape pauses the case
+or closes a panel. Open the casebook to see the clues so far. The sound button
+sets the volume of music and effects separately and offers reduced motion.
+The game saves progress and preferences in the current browser when available.
+
+Editing and rebuilding
+
+dist/story.js holds story passages, choices, responses, hints and clues.
+dist/game.js controls the scenes, casebook and the dance sequence. dist/flight.js
+draws the moving wings and flight paths on a canvas. Each gate has a mask to
+place the butterflies behind objects that block the light. The speed and color
+controls affect the whole swarm. Reduced motion uses the still illustrations.
+dist/audio.js synthesizes the tactile wooden tap and scene effects with Web Audio.
+The score is The Moonstone Waltz, composed and
+synthesized in artwork/compose.py with Python, NumPy, FFmpeg and FFprobe.
+If rebuilding the score, copy the new garden.mp3 from artwork into dist.
+
+All environment and character artwork is made with code. The existing WebP
+files are ready to use. To redraw the art, install Sharp for Node.js in
+the development folder, then run node artwork/render.mjs. You can also pass
+individual image numbers. Use --live to rebuild only animated backgrounds and
+their masks. Local fonts and their open licenses are in dist/fonts.
+
+Run node offline.mjs ../offline to write the portable HTML file. No install
+or server is required to play that file. check.py accepts the game's file URL
+or a local server URL and runs a walkthrough with Python Playwright and Chrome.

@@ -1,0 +1,15 @@
+TIA AND THE BUTTERFLY GATE
+
+Open “Tia and the Butterfly Gate.html” in a browser to see the full illustrated storyboard. It works offline. Choose a frame to explore it, use the left or right arrow key to review scenes, or press Escape to return to the board.
+
+To introduce the story without revealing later scenes, open “Begin the case.html” in the same folder. In this view, progress by choosing actions. The Casebook shows the evidence available so far. Tia has two optional hints at each decision. Returning to Storyboard reveals the full sequence.
+
+The JPEG is a full-resolution overview for sharing. The 11 scenes, two extra lantern states and all interface art were drawn in code. Tia’s current design is a first pass, ready for a future character reference.
+
+EDITING
+
+The source/illustrations.mjs module draws the forest, characters and scene props as SVG geometry. The render.mjs script uses Sharp with seeded pigment texture to create the illustrations. The assembly script reads the original 11-scene Markdown storyboard one folder above this folder. It inserts the stories and images into storyboard.template.html.
+
+To regenerate, keep the extracted folder layout. With Node.js 22 and npm installed, enter the source folder, run npm install, then npm run build. Intermediate images are created under tmp/butterfly-render at the project root. To change only the text, edit the matching Markdown passages and run node assemble.mjs after the first build. Captions, scene names and alternative descriptions are in assemble.mjs.
+
+Optional: with Python Playwright and Chromium installed, run python proof.py --check from source to export the JPEG and check the interactions. The --browser option can point to a local Chrome executable. These tools are needed for rebuilding only.

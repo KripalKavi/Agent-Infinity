@@ -1,0 +1,15 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.webp binary
+*.mp3 binary
+*.ttf binary
+*.png binary
+*.jpg binary
+play/*.html -diff
+storyboards/*/*.html -diff
+*-OFL.txt -whitespace

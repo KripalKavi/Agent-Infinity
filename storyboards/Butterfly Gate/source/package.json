@@ -1,0 +1,11 @@
+{
+  "name": "tia-butterfly-gate-storyboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node render.mjs && node assemble.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.3"
+  }
+}
