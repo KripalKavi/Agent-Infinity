@@ -1,0 +1,43 @@
+# Local work and generated evidence, including non-game files in this workspace
+/tmp/
+/outputs/
+/diagnostics/
+/sites/offline/
+*.zip
+*.tar.gz
+*.log
+*.xlsx
+*.xls
+*.csv
+*.bak
+*.part
+
+# Local configuration, hosting metadata and credentials
+**/.openai/
+.env
+.env.*
+!.env.example
+**/.aws/
+**/.codex/
+**/.agents/
+*.pfx
+*.pem
+*.key
+
+# Developer tools and intermediates. dist is the editable static game, not a cache.
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.cache/
+test-results/
+playwright-report/
+coverage/
+sites/*/artwork/*.mp3
+sites/*/artwork/levels.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
