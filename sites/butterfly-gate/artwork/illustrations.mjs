@@ -170,6 +170,14 @@ export function scene(id,animatedPlate=false){
  else stage(id);
  add('</svg>');return S
 }
+// Additional books share Tia, the brush palette, and the same drawing coordinates.
+export function chapter(draw,id){
+ live=false;prefix=0;seed=8021+id*111;
+ S='<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1000 600">';
+ defs(false);
+ draw(id,{add,g,end,op,stroke,p,line,e,box,txt,grad,glow,star,moon,leaf,spray,shrub,flower,fireflies,woodGrain,butterfly,tia,ribbonBook,magnifier,crystal,seed:value=>{seed=value},R,pick,rnd,pt,n});
+ add('</svg>');return S;
+}
 function evidenceMap(x,y,scale=1,a=-10){g(x,y,scale,a);glow(0,20,171,'shade',.79,.68);
  p('M-144 -60 L-45 -99 L45 -72 L135 -98 L148 58 L42 88 L-48 68 L-133 99Z','@paper',stroke('#af714b',5));p('M-45 -98 L45 -71 L42 88 L-48 68Z','#e3b877',op(.45));line('M-46 -96 L-48 65 M45 -71 L42 85','#aa825a',2,.5);
  for(let [x,y] of [[-109,-13],[-88,-41],[15,23],[108,4],[-5,-57]]){p('M'+pt(x,y-16)+'l-13 27 h26Z','#45736a');line('M'+pt(x,y+4)+'v16','#775640',3)}

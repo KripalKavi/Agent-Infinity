@@ -1,5 +1,5 @@
 // The art references are matched to each piece of evidence. Only a correct deduction advances the case.
-const scenes = [
+const gateStory = [
  {art:1,title:'A picnic and a puzzle',text:'“Our first case!” Tia opens her notebook. Keeper Fern has left you a note on the way to your picnic.',alt:'Tia the koala opens her notebook at a signpost. A letter with a butterfly seal hangs beside the picnic basket.',
   heading:'A note from Keeper Fern',message:'“Blue butterflies are hiding the gate to the Moonstone Garden. Can you find a way in?”',go:'Follow the map',sound:'page'},
  {art:2,title:'Fern’s riddle',text:'Tia reads the riddle on the map. “Some nights I’m round, some nights I’m thin. Follow my silver smile to get in!”',alt:'A question mark marks the end of a trail on Fern’s map. Three arches show a sun, a crescent moon and a star.',
@@ -43,7 +43,7 @@ const scenes = [
  {art:11,title:'Moonstones at last',text:'You open the gate. Moonstones gleam among the flowers. A real butterfly lands beside your picnic. “Case closed,” says Tia. “Picnic open!”',alt:'Tia throws her paws in the air. Three glowing moonstones and a picnic basket sit among flowers beyond the open wooden gate.',
  heading:'Case closed!',message:'You found the missing gate and earned a moonstone charm for your casebook.',go:'See my casebook',sound:'win'}
 ];
-const evidence=[
+const gateNotes=[
  {scene:1,pic:2,title:'Fern’s riddle',body:'Some nights I’m round, some nights I’m thin. Follow my silver smile to get in!'},
  {scene:3,pic:3,title:'The magic rule',body:'Still water reflects real things. An illusion has no reflection.'},
  {scene:5,pic:5,title:'The butterfly dance',body:'Rise, circle, dip. The same three moves keep repeating.'},

@@ -2,7 +2,7 @@
 
 ## Play locally
 
-Open the HTML file in the repository’s **play** folder. For development, run these commands from the repository root using Python 3:
+Open **play/Moonstone Mysteries.html** for the collection. The separate Butterfly Gate file preserves the original release. For development, run this command from the repository root using Python 3:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory sites/butterfly-gate/dist
@@ -24,7 +24,7 @@ The packer embeds the scripts, fonts and their licenses, painted scenes, masks a
 
 ## Edit the game
 
-The static directory is source-controlled. In it, `story.js` defines the words, answers, evidence and tappable regions. Answer indices start at zero. The engine in `game.js` controls navigation, hints, the casebook and saved progress. `flight.js` draws moving wings over separate background plates. `audio.js` handles the score, clicks and scene effects.
+The static directory is source-controlled. In it, `story.js` (garden), `palace.js` and `gym.js` define the words, answers, evidence and tappable regions. Answer indices start at zero. Each hotspot uses center X, center Y, width and height as percentages of the picture, in choice order. The optional `after` field selects a new picture after a correct answer. The engine in `game.js` controls navigation, hints, the casebook and saved progress. `flight.js` draws moving wings over separate background plates. `audio.js` handles the scores, clicks and scene effects.
 
 Use the art numbers in the story data rather than assuming they equal scene numbers. Keep the illustration, alternate text and feedback consistent. A child should be able to find the answer from information already on screen or in the casebook.
 
@@ -38,7 +38,7 @@ python -m playwright install chromium
 python sites/butterfly-gate/check.py
 ```
 
-The walkthrough opens the offline edition, tries the choices and hints, checks music with and without autoplay, samples the moving wings and still reflection, and tests resuming and replay. Pass a URL as an argument to test a server instead. Local screenshots go under `tmp/game-qa/`.
+The walkthrough opens the offline collection, tries 81 answers and 54 hints, checks music with and without autoplay, samples the moving wings and still reflection, and tests resuming and replay across cases. Pass a URL as an argument to test a server instead. Local screenshots go under `tmp/game-qa/`. To export the two new illustrated storyboards and a menu screenshot, run `python storyboards/render-boards.py` after the offline build.
 
 ## Optional: regenerate art or music
 
@@ -50,9 +50,9 @@ npm install --no-save --package-lock=false sharp@0.35.5
 node artwork/render.mjs
 ```
 
-Pass scene art IDs to rebuild a subset, for example `node artwork/render.mjs 4 15`. The renderer produces stills, motion backgrounds and masks. Text rendered into illustrations uses system fonts and may vary slightly across platforms.
+Pass art IDs to rebuild a subset, for example `node artwork/render.mjs 4 15 p7 g11`. Plain numbers select the garden, `p` the palace and `g` the gym. The renderer produces stills, motion backgrounds and masks. Text rendered into illustrations uses system fonts and may vary slightly across platforms.
 
-To regenerate the original music, install NumPy and make FFmpeg available on PATH, then run `python artwork/compose.py` from the same directory. The script measures the loop and writes `artwork/garden.mp3`. Replace `dist/garden.mp3` with the reviewed recording and rerun the offline build from the repository root.
+To regenerate the music, install NumPy and make FFmpeg available on PATH. Run `python artwork/compose.py` (garden), `python artwork/compose_palace.py` or `python artwork/compose_gym.py` from the same directory. Each script checks the loop and writes its MP3 into `artwork`. Copy the reviewed recording to `dist` and rerun the offline build from the repository root.
 
 ## Original prototype
 

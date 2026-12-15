@@ -1,7 +1,8 @@
-TIA AND THE BUTTERFLY GATE
+MOONSTONE MYSTERIES
 
 Play the single-file edition in a modern web browser, or serve the dist folder
-as a static website. The game has 12 illustrated scenes and nine decisions.
+as a static website. Each of the three cases has 12 illustrated scenes and nine
+decisions. Pause and choose Main menu to change cases. Saves are independent.
 There are no timers or lives. The score starts as the menu opens when the
 browser permits autoplay. Otherwise, tap anywhere or select Tap for music.
 
@@ -14,15 +15,15 @@ The game saves progress and preferences in the current browser when available.
 
 Editing and rebuilding
 
-dist/story.js holds story passages, choices, responses, hints and clues.
+dist/story.js, dist/palace.js and dist/gym.js hold the three story scripts.
 dist/game.js controls the scenes, casebook and the dance sequence. dist/flight.js
 draws the moving wings and flight paths on a canvas. Each gate has a mask to
 place the butterflies behind objects that block the light. The speed and color
 controls affect the whole swarm. Reduced motion uses the still illustrations.
 dist/audio.js synthesizes the tactile wooden tap and scene effects with Web Audio.
-The score is The Moonstone Waltz, composed and
-synthesized in artwork/compose.py with Python, NumPy, FFmpeg and FFprobe.
-If rebuilding the score, copy the new garden.mp3 from artwork into dist.
+The Moonstone Waltz, The Looking Glass Minuet and Star Steps are synthesized by
+the compose scripts in artwork with Python, NumPy and FFmpeg. Copy rebuilt MP3
+files from artwork into dist.
 
 All environment and character artwork is made with code. The existing WebP
 files are ready to use. To redraw the art, install Sharp for Node.js in

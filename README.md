@@ -2,13 +2,19 @@
 
 You’re the detective. Tia the koala carries the notebook. Together you follow clues, test ideas and solve illustrated mysteries.
 
-![Tia holding a magnifying glass at the Butterfly Gate](play/Butterfly%20Gate%20-%20start%20screen.jpg)
+![Moonstone Mysteries menu with three illustrated adventures](play/Moonstone%20Mysteries%20-%20menu.jpg)
 
 ## Play
 
-Download the [standalone game](play/Tia%20and%20the%20Butterfly%20Gate.html) using **Download raw file** on GitHub, then open the saved HTML file in a browser. All images, fonts, music and game code are included. No account or installation is required.
+Download the [three-case collection](play/Moonstone%20Mysteries.html) using **Download raw file** on GitHub, then open the saved HTML file in a browser. All images, fonts, music and game code are included. No account or installation is required. The [original Butterfly Gate edition](play/Tia%20and%20the%20Butterfly%20Gate.html) is also available.
 
-**Tia and the Butterfly Gate** begins with a garden invitation and a missing gate. Solve Fern’s riddle, watch a butterfly dance and find out what a tray of still water can reveal. There are 12 illustrated scenes, nine decisions, two hints per puzzle and a moonstone charm to collect.
+| Mystery | Your assignment | Charm |
+| --- | --- | --- |
+| Tia and the Butterfly Gate | Follow Fern’s riddle and find a missing garden gate. | Moonstone |
+| The Princess in Three Places at Once | Work out how three guests saw Princess Mira at the same time. | Twin pearls |
+| The Case of the Vanishing Gymnastics Star | Track down a missing costume patch before the show. | Gold star |
+
+Each case has 12 illustrated scenes, nine decisions, two hints per puzzle and an original musical score. Return to the main menu through Pause to switch mysteries. Each case saves separately. Completed cases can be replayed without losing an earned charm.
 
 Choose an answer with a click, a tap, A/B/C or 1/2/3. Some pictures also have tappable clues. Open the casebook to review evidence. Escape pauses the case or closes a panel. The sound menu includes separate controls for music, effects and reduced motion. Your browser remembers your place when local storage is available.
 

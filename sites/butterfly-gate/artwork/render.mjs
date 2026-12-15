@@ -2,14 +2,14 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname,join} from 'node:path';
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
-import {scene} from './illustrations.mjs';
+import {scene,chapter} from './illustrations.mjs';
 const require=createRequire(import.meta.url),sharp=require(process.env.SHARP_MODULE || 'sharp');
 const dir=dirname(fileURLToPath(import.meta.url)),work=resolve(dir,'../dist/art');
 await mkdir(work,{recursive:true});
 const onlyLive=process.argv.includes('--live');
-const nums=process.argv.slice(2).filter(x=>x!=='--live').map(Number);
+const nums=process.argv.slice(2).filter(x=>x!=='--live').map(x=>/^[pg]\d+$/.test(x)?x:Number(x));
 const moving=[14,4,15,10,12,7,8,1,6,9,11];
-const ids=nums.length?nums:Array.from({length:16},(_,i)=>i+1);
+const ids=nums.length?nums:[...Array.from({length:16},(_,i)=>i+1),...['p','g'].flatMap(prefix=>Array.from({length:prefix==='p'?16:14},(_,i)=>prefix+(i+1)))];
 async function matte(svg,id){
  // Paint through the arch twice. Their difference is the exact visible opening,
  // excluding the stonework, Tia, the wooden patch, and her raised notebook.
@@ -25,7 +25,13 @@ async function matte(svg,id){
  await sharp(alpha,{raw:{width,height,channels:4}}).png({palette:true,colours:64}).toFile(join(work,id+'-mask.png'));
 }
 async function paint(id,live){
- const svg=scene(id,live);
+ let svg;
+ if(typeof id==='number')svg=scene(id,live);
+ else{
+   const name=id[0]==='g'?'gym':'palace';
+   const mod=await import('./'+name+'.mjs');
+   svg=chapter(mod[name],Number(id.slice(1)));
+ }
  if(live)await matte(svg,id);
  const {data,info}=await sharp(Buffer.from(svg)).removeAlpha().raw().toBuffer({resolveWithObject:true});
  const {width:w,height:h}=info;

@@ -105,6 +105,10 @@ const sound=(()=>{
    case 'dial':note(64,0,.12,.058,-3,'triangle');note(69,.095,.13,.05,-2,'triangle');break;
    case 'win':tune([62,66,69,74,76,78,81,86],.172,1.45,.075);[50,57,62,66].forEach(m=>note(m,1.15,2,.039));break;
    case 'hint':note(69,0,.45,.055);note(71,.15,.6,.043);break;
+   case 'chime':tune([78,81,86],.17,1.1,.065);break;
+   case 'silk':rustle(0,.65,2100,.105,.55);note(74,.29,.72,.057);break;
+   case 'rip':for(let i=0;i<15;i++)rustle(i*.028,.042,1250+i*82,.17,.67);break;
+   case 'sneeze':rustle(0,.24,1000,.07);rustle(.19,.28,2300,.12);break;
   }
  }
  document.addEventListener('visibilitychange',()=>{mix();if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})});
@@ -122,5 +126,12 @@ const sound=(()=>{
  },true);
  cue.onclick=setup;
  mix();
- return {setup,play,set,prefs,pause:v=>{paused=v;mix()}};
+ let song='garden';
+ function select(next){
+   if(next===song)return;
+   song=next;
+   track.pause();track.src=window.inlineMusic?.[next]||next+'.mp3';
+   mix();
+ }
+ return {setup,play,set,prefs,select,pause:v=>{paused=v;mix()}};
 })();

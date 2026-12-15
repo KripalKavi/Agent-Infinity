@@ -5,7 +5,7 @@ import sys,os
 root=Path(__file__).resolve().parent
 out=root.parent.parent/'tmp'/'game-qa'
 out.mkdir(parents=True,exist_ok=True)
-url = sys.argv[1] if len(sys.argv)>1 else (root.parent.parent/'play'/'Tia and the Butterfly Gate.html').as_uri()
+url = sys.argv[1] if len(sys.argv)>1 else (root.parent.parent/'play'/'Moonstone Mysteries.html').as_uri()
 with sync_playwright() as p:
     chrome=Path('C:/Program Files/Google/Chrome/Application/chrome.exe')
     def launch(policy):
@@ -43,7 +43,7 @@ with sync_playwright() as p:
           return diff
         }""",area)
         return result
-    assert wings('.cover',[.68,.20,.17,.11])>60
+    assert wings('.cover-window',[.68,.20,.17,.11])>60
     def click(sel):page.locator(sel).first.click()
     def snap(n):
         page.evaluate("""async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images).filter(i=>i.src).map(im=>im.decode()));await Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})))}""")
@@ -63,7 +63,8 @@ with sync_playwright() as p:
     assert len(hits)==1 and .1<hits[0][1]<.8,hits
     assert page.locator('dialog').is_visible()
     page.keyboard.press('Escape')
-    click('#start')
+    assert page.locator('.case-start').count()==3
+    click('#start-gate')
     snap('intro')
     page.wait_for_function("""()=>!document.getElementById('score').paused && document.getElementById('score').currentTime>0.05""")
     print('Music:',page.evaluate('()=>[document.getElementById("score").duration,document.getElementById("score").loop]'))
@@ -105,8 +106,8 @@ with sync_playwright() as p:
             size(1024,768);snap('tablet')
             size(1366,768)
             page.reload()
-            assert 'Continue' in page.locator('#start').inner_text()
-            click('#start')
+            assert 'Continue' in page.locator('#start-gate').inner_text()
+            click('#start-gate')
             assert page.locator('#progress').text_content()=='Scene 8 of 12'
             click('#journal');snap('journal')
             assert 'The butterfly dance' in page.locator('#dialogBody').inner_text() and 'The reflection' not in page.locator('#dialogBody').inner_text()
@@ -142,12 +143,72 @@ with sync_playwright() as p:
     assert 'Mystery solved' in page.locator('#dialogBody').inner_text()
     click('#closeDialog')
     click('#choices .soft-button')
-    assert 'Play again' in page.locator('#start').inner_text()
-    click('#start')
+    assert 'Play again' in page.locator('#start-gate').inner_text()
+    click('#start-gate')
     assert page.locator('#progress').inner_text()=='Scene 1 of 12'
     assert not err,err
     print('PASS: 12 scenes; 27 choices; 18 hints; art targets; music and levels; motion; zoom; casebook; reload, finish and replay.')
     print('PASS: autoplay, tactile audio, moving wings and still reflection.')
+    def to_shelf():
+        click('#pause')
+        click('dialog .secondary')
+        assert page.locator('#mysteries').is_visible()
+    to_shelf()
+    click('#start-palace')
+    click('#choices .gold')
+    to_shelf()
+    click('#start-gym')
+    assert 'A star for everyone' in page.locator('#sceneTitle').inner_text()
+    to_shelf()
+    page.reload()
+    assert page.locator('.trophy').count()==1
+    for name,key,script,bullets,duration in [
+        ('palace','palace:case:1',[None,2,None,0,1,2,0,1,2,0,2,None],[2,6,7],80),
+        ('gym','gym:case:1',[None,1,None,2,2,0,1,0,1,1,2,None],[4,6,8],76.8)]:
+        click('#start-'+name)
+        page.wait_for_function('d=>Math.abs(score.duration-d)<.5&&!score.paused',arg=duration)
+        first=1 if name=='palace' else 0
+        for i in range(first,len(script)):
+            assert page.locator('#progress').inner_text()==f'Scene {i+1} of 12',(name,i)
+            assert page.locator('#play').get_attribute('data-book')==name
+            page.locator('#illustration').evaluate('img=>img.decode()')
+            check_bounds(name+str(i))
+            if i in [3,7,10,11]:snap(name+str(i+1))
+            if i==11:break
+            answer=script[i]
+            if answer is not None:
+                for j in range(3):
+                    if j==answer:continue
+                    page.locator('.choice').nth(j).click()
+                    assert page.locator('#reply').is_visible()
+                click('.hint-action')
+                first_hint=page.locator('#reply').inner_text()
+                click('.hint-action')
+                assert page.locator('#reply').inner_text()!=first_hint
+                sel='.spot' if page.locator('#targets .spot').count() else '.choice'
+                page.locator(sel).nth(answer).click()
+                assert page.locator('.prize').is_visible(),(name,i,answer)
+                assert int(page.locator('#count').text_content())==sum(x<=i+1 for x in bullets)
+            click('#choices .gold')
+        click('#choices .gold')
+        assert 'butterfl' not in page.locator('#dialogBody').inner_text().lower()
+        click('#closeDialog')
+        click('#choices .soft-button')
+        assert 'Play again' in page.locator('#start-'+name).inner_text()
+        print('PASS:',name,'all choices, hints, sound, story progression and charm')
+    page.reload()
+    assert page.locator('.trophy').count()==3
+    click('[data-book="gym"] .trophy')
+    assert 'Gold star' in page.locator('#dialogTitle').inner_text()
+    click('#closeDialog')
+    size(390,844)
+    snap('earned')
+    click('#start-palace')
+    click('#choices .gold')
+    snap('mobile-palace')
+    assert page.locator('#progress').inner_text()=='Scene 2 of 12'
+    assert not err,err
+    print('PASS: independent case saves and three persistent charms')
     b.close()
     b=launch('document-user-activation-required')
     page=b.new_page(viewport={'width':390,'height':844},offline=url.startswith('file:'))
